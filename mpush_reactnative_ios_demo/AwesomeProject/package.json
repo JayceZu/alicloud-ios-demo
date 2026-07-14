@@ -4,7 +4,7 @@
 	"private": true,
 	"scripts": {
 		"start": "node node_modules/react-native/local-cli/cli.js start",
-		"test": "jest"
+		"test": "jest --runInBand --forceExit --no-watchman"
 	},
 	"dependencies": {
 		"react": "16.0.0-alpha.6",
@@ -17,6 +17,7 @@
 		"react-test-renderer": "16.0.0-alpha.6"
 	},
 	"jest": {
-		"preset": "react-native"
+		"preset": "react-native",
+		"setupTestFrameworkScriptFile": "<rootDir>/jest/setupFramework.js"
 	}
 }

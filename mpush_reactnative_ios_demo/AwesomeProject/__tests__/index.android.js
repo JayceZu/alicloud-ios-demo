@@ -1,4 +1,4 @@
-import 'react-native';
+import '../jest/rnImport';
 import React from 'react';
 import Index from '../index.android.js';
 
@@ -6,7 +6,6 @@ import Index from '../index.android.js';
 import renderer from 'react-test-renderer';
 
 it('renders correctly', () => {
-  const tree = renderer.create(
-    <Index />
-  );
+  const tree = renderer.create(<Index />);
+  expect(tree).toBeTruthy();
 });
