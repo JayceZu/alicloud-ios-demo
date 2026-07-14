@@ -1,4 +1,4 @@
-import 'react-native';
+import '../jest/rnImport';
 import React from 'react';
 import Index from '../index.android.js';
 

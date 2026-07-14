@@ -1,4 +1,4 @@
-import 'react-native';
+import '../jest/rnImport';
 import React from 'react';
 import HomeCard, { cardStyles } from '../components/HomeCard';
 
@@ -21,4 +21,13 @@ it('exposes rounded card chrome styles', () => {
   expect(cardStyles.card.marginBottom).toBe(14);
   expect(cardStyles.cardBody.paddingHorizontal).toBe(18);
   expect(cardStyles.cardBody.paddingVertical).toBe(16);
+});
+
+it('applies white card background and soft shadow', () => {
+  expect(cardStyles.card.backgroundColor).toBe('#FFFFFF');
+  expect(cardStyles.card.shadowOpacity).toBe(0.12);
+  expect(cardStyles.card.elevation).toBe(4);
+  expect(cardStyles.accentBar.height).toBe(4);
+  expect(cardStyles.cardTitle.color).toBe('#102A43');
+  expect(cardStyles.cardDescription.color).toBe('#486581');
 });
