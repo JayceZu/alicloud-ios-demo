@@ -86,7 +86,12 @@ HTTPDNS使用HTTP协议进行域名解析，代替现有基于UDP的DNS协议，
 
 - 产品官网：[地址](https://www.aliyun.com/product/feedback)
 
+### 五、Hello World
 
+------
 
+最小 Hello World 示例，演示基础界面展示与按钮交互（中英问候语切换）。
+
+- Demo对应目录：[hello_world_ios_demo](https://github.com/aliyun/alicloud-ios-demo/tree/master/hello_world_ios_demo)
 
 

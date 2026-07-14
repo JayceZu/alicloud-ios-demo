@@ -1,0 +1,224 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000012350559100AABB01 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = B10000022350559100AABB02 /* AppDelegate.m */; };
+		B10000032350559100AABB03 /* HelloWorldViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = B10000042350559100AABB04 /* HelloWorldViewController.m */; };
+		B10000052350559100AABB05 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = B10000062350559100AABB06 /* main.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B10000072350559100AABB07 /* hello_world_ios_demo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = hello_world_ios_demo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000082350559100AABB08 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		B10000022350559100AABB02 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		B10000092350559100AABB09 /* HelloWorldViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HelloWorldViewController.h; sourceTree = "<group>"; };
+		B10000042350559100AABB04 /* HelloWorldViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HelloWorldViewController.m; sourceTree = "<group>"; };
+		B100000A2350559100AABB0A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000062350559100AABB06 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B100000B2350559100AABB0B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B100000C2350559100AABB0C = {
+			isa = PBXGroup;
+			children = (
+				B100000D2350559100AABB0D /* hello_world_ios_demo */,
+				B100000E2350559100AABB0E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B100000E2350559100AABB0E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000072350559100AABB07 /* hello_world_ios_demo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B100000D2350559100AABB0D /* hello_world_ios_demo */ = {
+			isa = PBXGroup;
+			children = (
+				B10000082350559100AABB08 /* AppDelegate.h */,
+				B10000022350559100AABB02 /* AppDelegate.m */,
+				B10000092350559100AABB09 /* HelloWorldViewController.h */,
+				B10000042350559100AABB04 /* HelloWorldViewController.m */,
+				B100000A2350559100AABB0A /* Info.plist */,
+				B10000062350559100AABB06 /* main.m */,
+			);
+			path = hello_world_ios_demo;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B100000F2350559100AABB0F /* hello_world_ios_demo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000102350559100AABB10 /* Build configuration list for PBXNativeTarget "hello_world_ios_demo" */;
+			buildPhases = (
+				B10000112350559100AABB11 /* Sources */,
+				B100000B2350559100AABB0B /* Frameworks */,
+				B10000122350559100AABB12 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = hello_world_ios_demo;
+			productName = hello_world_ios_demo;
+			productReference = B10000072350559100AABB07 /* hello_world_ios_demo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B10000132350559100AABB13 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1200;
+				TargetAttributes = {
+					B100000F2350559100AABB0F = {
+						CreatedOnToolsVersion = 12.0;
+					};
+				};
+			};
+			buildConfigurationList = B10000142350559100AABB14 /* Build configuration list for PBXProject "hello_world_ios_demo" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B100000C2350559100AABB0C;
+			productRefGroup = B100000E2350559100AABB0E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B100000F2350559100AABB0F /* hello_world_ios_demo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B10000122350559100AABB12 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B10000112350559100AABB11 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000012350559100AABB01 /* AppDelegate.m in Sources */,
+				B10000032350559100AABB03 /* HelloWorldViewController.m in Sources */,
+				B10000052350559100AABB05 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B10000152350559100AABB15 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		B10000162350559100AABB16 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B10000172350559100AABB17 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = hello_world_ios_demo/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aliyun.demo.helloworld;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B10000182350559100AABB18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = hello_world_ios_demo/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aliyun.demo.helloworld;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B10000142350559100AABB14 /* Build configuration list for PBXProject "hello_world_ios_demo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000152350559100AABB15 /* Debug */,
+				B10000162350559100AABB16 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000102350559100AABB10 /* Build configuration list for PBXNativeTarget "hello_world_ios_demo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000172350559100AABB17 /* Debug */,
+				B10000182350559100AABB18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B10000132350559100AABB13 /* Project object */;
+}
