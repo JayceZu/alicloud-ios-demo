@@ -284,7 +284,7 @@
 
   <main class="section">
     <h2>精选 Demo</h2>
-    <p>点击右上角开关可在浅色 / 深色主题间切换，偏好会保存在本地。</p>
+    <p>默认浅色模式；每天 17:00 自动切换为深色。也可随时点击右上角开关手动切换。</p>
     <ul class="demo-list">
       <li>
         <span class="demo-name">HTTPDNS</span>
@@ -318,7 +318,7 @@
       </li>
     </ul>
     <p class="theme-hint" id="themeHint">
-      当前主题：<strong>浅色模式</strong>。背景、文字与面板颜色会随主题切换即时变化。
+      当前主题：<strong>浅色模式</strong>。默认白天浅色，每天 17:00 自动切换深色。
     </p>
   </main>
 
@@ -328,39 +328,110 @@
       var button = document.getElementById("themeToggle");
       var label = document.getElementById("themeLabel");
       var hint = document.getElementById("themeHint");
-      var storageKey = "emas-demo-theme";
+      var DARK_HOUR = 17; // 每天 17:00 起切换深色
+      var scheduleTimer = null;
+      var manualOverride = false;
+      var simulateHour = null;
 
-      function applyTheme(theme) {
+      function nowDate() {
+        var d = new Date();
+        if (simulateHour !== null && !isNaN(simulateHour)) {
+          d.setHours(simulateHour, 0, 0, 0);
+        }
+        return d;
+      }
+
+      function scheduledTheme(date) {
+        // 默认浅色；当天 17:00（含）之后为深色，次日 0:00 起恢复浅色
+        return date.getHours() >= DARK_HOUR ? "dark" : "light";
+      }
+
+      function formatClock(date) {
+        var h = date.getHours();
+        var m = date.getMinutes();
+        return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+      }
+
+      function applyTheme(theme, source) {
         var next = theme === "dark" ? "dark" : "light";
         root.setAttribute("data-theme", next);
         button.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
         label.textContent = next === "dark" ? "深色" : "浅色";
+
+        var sourceText =
+          source === "manual"
+            ? "（手动切换）"
+            : source === "schedule"
+              ? "（已按日程自动切换）"
+              : "（按日程：17:00 前浅色，之后深色）";
         hint.innerHTML =
           "当前主题：<strong>" +
           (next === "dark" ? "深色模式" : "浅色模式") +
-          "</strong>。背景、文字与面板颜色会随主题切换即时变化。";
-        try {
-          localStorage.setItem(storageKey, next);
-        } catch (e) {}
+          "</strong>" +
+          sourceText +
+          "。现在 " +
+          formatClock(nowDate()) +
+          "。";
       }
 
-      var initial = "light";
+      function nextScheduleAt(from) {
+        var next = new Date(from.getTime());
+        if (from.getHours() < DARK_HOUR) {
+          next.setHours(DARK_HOUR, 0, 0, 0);
+        } else {
+          // 已过 17:00：等到次日 0:00 切回浅色
+          next.setDate(next.getDate() + 1);
+          next.setHours(0, 0, 0, 0);
+        }
+        return next;
+      }
+
+      function syncFromSchedule(source) {
+        if (manualOverride) return;
+        applyTheme(scheduledTheme(nowDate()), source || "auto");
+      }
+
+      function armSchedule() {
+        if (scheduleTimer) {
+          clearTimeout(scheduleTimer);
+          scheduleTimer = null;
+        }
+        // 模拟小时仅用于预览，不挂真实定时器
+        if (simulateHour !== null) return;
+        var now = new Date();
+        var target = nextScheduleAt(now);
+        var delay = Math.max(1000, target.getTime() - now.getTime());
+        scheduleTimer = setTimeout(function () {
+          manualOverride = false;
+          syncFromSchedule("schedule");
+          armSchedule();
+        }, delay);
+      }
+
+      var initialSource = "auto";
       try {
         var params = new URLSearchParams(window.location.search);
-        if (params.get("theme") === "dark" || params.get("theme") === "light") {
-          initial = params.get("theme");
-        } else if (localStorage.getItem(storageKey)) {
-          initial = localStorage.getItem(storageKey);
-        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-          initial = "dark";
+        if (params.has("simulateHour")) {
+          simulateHour = parseInt(params.get("simulateHour"), 10);
         }
-      } catch (e) {}
+        var forced = params.get("theme");
+        if (forced === "dark" || forced === "light") {
+          initialSource = "manual";
+          manualOverride = true;
+          applyTheme(forced, initialSource);
+        } else {
+          applyTheme(scheduledTheme(nowDate()), initialSource);
+        }
+      } catch (e) {
+        applyTheme(scheduledTheme(nowDate()), initialSource);
+      }
 
-      applyTheme(initial);
+      armSchedule();
 
       button.addEventListener("click", function () {
+        manualOverride = true;
         var current = root.getAttribute("data-theme");
-        applyTheme(current === "dark" ? "light" : "dark");
+        applyTheme(current === "dark" ? "light" : "dark", "manual");
       });
     })();
   </script>
