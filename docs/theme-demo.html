@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>阿里云移动云 · iOS Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #ff6a00;
+      --ink: #102a43;
+      --muted: #486581;
+      --surface: #f3f6fa;
+      --panel: #ffffff;
+      --line: rgba(16, 42, 67, 0.12);
+      --hero-from: #0b1f38;
+      --hero-to: #163a63;
+      --hero-glow: rgba(255, 106, 0, 0.28);
+      --toggle-track: rgba(16, 42, 67, 0.12);
+      --toggle-knob: #ffffff;
+      --shadow: 0 18px 40px rgba(11, 31, 56, 0.12);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --ink: #e8eef6;
+      --muted: #9db0c7;
+      --surface: #0a1524;
+      --panel: #122338;
+      --line: rgba(232, 238, 246, 0.12);
+      --hero-from: #050d18;
+      --hero-to: #0f2440;
+      --hero-glow: rgba(255, 106, 0, 0.35);
+      --toggle-track: rgba(232, 238, 246, 0.18);
+      --toggle-knob: #1a2f48;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "IBM Plex Sans", sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    .topbar {
+      position: absolute;
+      inset: 0 0 auto 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 20px 24px;
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 10px 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font: 500 13px/1 "IBM Plex Sans", sans-serif;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .theme-toggle:hover { background: rgba(255, 255, 255, 0.18); }
+    .theme-toggle:active { transform: scale(0.97); }
+
+    .track {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--toggle-track);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--toggle-knob);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s var(--ease);
+    }
+    [data-theme="dark"] .knob { transform: translateX(18px); }
+
+    .hero {
+      position: relative;
+      min-height: 52vh;
+      display: grid;
+      align-items: end;
+      padding: 96px 24px 48px;
+      background:
+        radial-gradient(ellipse 70% 55% at 85% 15%, var(--hero-glow), transparent 60%),
+        linear-gradient(145deg, var(--hero-from), var(--hero-to));
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -35% 35%;
+      height: 70%;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(255, 106, 0, 0.22), transparent 45%),
+        radial-gradient(circle at 70% 60%, rgba(70, 140, 220, 0.18), transparent 50%);
+      filter: blur(8px);
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-4%, -3%, 0) scale(1.05); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+      animation: rise 0.7s var(--ease) both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 0 0 18px;
+    }
+    .headline {
+      margin: 0 0 12px;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+      font-weight: 600;
+      color: var(--brand);
+    }
+    .lede {
+      margin: 0 0 28px;
+      max-width: 34rem;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .cta:hover { transform: translateY(-1px); }
+    .cta-primary { background: var(--brand); color: #fff; }
+    .cta-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    .section h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.35rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .section > p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .demo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .demo-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 16px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      animation: rise 0.55s var(--ease) both;
+    }
+    .demo-list li:nth-child(1) { animation-delay: 0.05s; }
+    .demo-list li:nth-child(2) { animation-delay: 0.1s; }
+    .demo-list li:nth-child(3) { animation-delay: 0.15s; }
+    .demo-list li:nth-child(4) { animation-delay: 0.2s; }
+    .demo-list li:nth-child(5) { animation-delay: 0.25s; }
+    .demo-list li:nth-child(6) { animation-delay: 0.3s; }
+    .demo-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .demo-desc {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .demo-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--brand);
+      letter-spacing: 0.02em;
+    }
+
+    .theme-hint {
+      margin-top: 28px;
+      padding: 14px 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+    .theme-hint strong { color: var(--ink); }
+
+    @media (max-width: 560px) {
+      .hero { min-height: 68vh; padding: 88px 20px 44px; }
+      .topbar { padding: 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" aria-label="品牌主视觉">
+    <div class="topbar">
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggle"
+        aria-pressed="false"
+        aria-label="切换深色模式"
+      >
+        <span id="themeLabel">浅色</span>
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
+      </button>
+    </div>
+    <div class="hero-inner">
+      <p class="brand">阿里云移动云</p>
+      <h1 class="headline">iOS Demo 能力速览</h1>
+      <p class="lede">
+        一套示例工程覆盖推送、HTTPDNS、数据分析、反馈与质量保障等 EMAS 能力。
+      </p>
+      <div class="cta-row">
+        <a class="cta cta-primary" href="../README.md">查看仓库说明</a>
+        <a class="cta cta-ghost" href="https://emas.console.aliyun.com/" target="_blank" rel="noopener">打开 EMAS 控制台</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <h2>精选 Demo</h2>
+    <p>默认浅色模式；每天 17:00 自动切换为深色。也可随时点击右上角开关手动切换。</p>
+    <ul class="demo-list">
+      <li>
+        <span class="demo-name">HTTPDNS</span>
+        <span class="demo-tag">网络解析</span>
+        <span class="demo-desc">绕过 Local DNS，降低劫持与调度不准风险。</span>
+      </li>
+      <li>
+        <span class="demo-name">移动推送</span>
+        <span class="demo-tag">消息触达</span>
+        <span class="demo-desc">ObjC / Swift / React Native 多端接入示例。</span>
+      </li>
+      <li>
+        <span class="demo-name">移动数据分析</span>
+        <span class="demo-tag">数据运营</span>
+        <span class="demo-desc">页面、自定义事件与网络性能埋点。</span>
+      </li>
+      <li>
+        <span class="demo-name">用户反馈</span>
+        <span class="demo-tag">用户服务</span>
+        <span class="demo-desc">文字、图片、语音反馈与未读提醒。</span>
+      </li>
+      <li>
+        <span class="demo-name">Crash / APM / TLog</span>
+        <span class="demo-tag">质量保障</span>
+        <span class="demo-desc">崩溃、性能与远程日志采集上报。</span>
+      </li>
+      <li>
+        <span class="demo-name">HotFix / Update</span>
+        <span class="demo-tag">运维发布</span>
+        <span class="demo-desc">热修复补丁与应用内版本更新。</span>
+      </li>
+    </ul>
+    <p class="theme-hint" id="themeHint">
+      当前主题：<strong>浅色模式</strong>。默认白天浅色，每天 17:00 自动切换深色。
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById("themeToggle");
+      var label = document.getElementById("themeLabel");
+      var hint = document.getElementById("themeHint");
+      var DARK_HOUR = 17; // 每天 17:00 起切换深色
+      var scheduleTimer = null;
+      var manualOverride = false;
+      var simulateHour = null;
+
+      function nowDate() {
+        var d = new Date();
+        if (simulateHour !== null && !isNaN(simulateHour)) {
+          d.setHours(simulateHour, 0, 0, 0);
+        }
+        return d;
+      }
+
+      function scheduledTheme(date) {
+        // 默认浅色；当天 17:00（含）之后为深色，次日 0:00 起恢复浅色
+        return date.getHours() >= DARK_HOUR ? "dark" : "light";
+      }
+
+      function formatClock(date) {
+        var h = date.getHours();
+        var m = date.getMinutes();
+        return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+      }
+
+      function applyTheme(theme, source) {
+        var next = theme === "dark" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        button.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+        label.textContent = next === "dark" ? "深色" : "浅色";
+
+        var sourceText =
+          source === "manual"
+            ? "（手动切换）"
+            : source === "schedule"
+              ? "（已按日程自动切换）"
+              : "（按日程：17:00 前浅色，之后深色）";
+        hint.innerHTML =
+          "当前主题：<strong>" +
+          (next === "dark" ? "深色模式" : "浅色模式") +
+          "</strong>" +
+          sourceText +
+          "。现在 " +
+          formatClock(nowDate()) +
+          "。";
+      }
+
+      function nextScheduleAt(from) {
+        var next = new Date(from.getTime());
+        if (from.getHours() < DARK_HOUR) {
+          next.setHours(DARK_HOUR, 0, 0, 0);
+        } else {
+          // 已过 17:00：等到次日 0:00 切回浅色
+          next.setDate(next.getDate() + 1);
+          next.setHours(0, 0, 0, 0);
+        }
+        return next;
+      }
+
+      function syncFromSchedule(source) {
+        if (manualOverride) return;
+        applyTheme(scheduledTheme(nowDate()), source || "auto");
+      }
+
+      function armSchedule() {
+        if (scheduleTimer) {
+          clearTimeout(scheduleTimer);
+          scheduleTimer = null;
+        }
+        // 模拟小时仅用于预览，不挂真实定时器
+        if (simulateHour !== null) return;
+        var now = new Date();
+        var target = nextScheduleAt(now);
+        var delay = Math.max(1000, target.getTime() - now.getTime());
+        scheduleTimer = setTimeout(function () {
+          manualOverride = false;
+          syncFromSchedule("schedule");
+          armSchedule();
+        }, delay);
+      }
+
+      var initialSource = "auto";
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.has("simulateHour")) {
+          simulateHour = parseInt(params.get("simulateHour"), 10);
+        }
+        var forced = params.get("theme");
+        if (forced === "dark" || forced === "light") {
+          initialSource = "manual";
+          manualOverride = true;
+          applyTheme(forced, initialSource);
+        } else {
+          applyTheme(scheduledTheme(nowDate()), initialSource);
+        }
+      } catch (e) {
+        applyTheme(scheduledTheme(nowDate()), initialSource);
+      }
+
+      armSchedule();
+
+      button.addEventListener("click", function () {
+        manualOverride = true;
+        var current = root.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark", "manual");
+      });
+    })();
+  </script>
+</body>
+</html>
